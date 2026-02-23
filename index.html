@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <!-- Password Protection Script -->
+    <script>
+    (function () {
+      // ===== パスワード設定 =====
+      const PASSWORD = 'lumina';
+      // ========================
+
+      if (sessionStorage.getItem('lp_soap_unlocked') !== 'true') {
+        document.write(`
+        <!DOCTYPE html>
+        <html lang="ja">
+        <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>Password Required | Lumina Drop</title>
+          <style>
+            body { margin: 0; background: #f0f7f7; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif; }
+            .box { background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.06); text-align: center; width: 90%; max-width: 360px; }
+            h1 { color: #3a8e9e; font-size: 24px; margin: 0 0 8px; font-family: "Shippori Mincho", serif; letter-spacing: 0.12em; }
+            .sub { color: #aaa; font-size: 11px; letter-spacing: 0.15em; margin-bottom: 24px; }
+            p { color: #888; font-size: 13px; margin-bottom: 28px; line-height: 1.7; }
+            input { width: 100%; box-sizing: border-box; padding: 14px; border: 1px solid #ddd; border-radius: 6px; font-size: 16px; margin-bottom: 16px; text-align: center; background: #fafafa; transition: all 0.3s; }
+            input:focus { outline: none; border-color: #5ab4c5; background: #fff; box-shadow: 0 0 0 3px rgba(90, 180, 197, 0.12); }
+            button { width: 100%; background: linear-gradient(135deg, #1a6b5a, #0d4a42); color: #fff; border: none; padding: 14px; font-size: 14px; border-radius: 60px; cursor: pointer; letter-spacing: 0.1em; transition: opacity 0.3s; font-weight: bold; }
+            button:hover { opacity: 0.85; }
+            #error { color: #e9546b; font-size: 12px; margin-top: 12px; display: none; }
+          </style>
+        </head>
+        <body>
+          <div class="box">
+            <h1>Lumina Drop</h1>
+            <div class="sub">BEAUTY SOAP</div>
+            <p>閲覧にはパスワードが必要です。</p>
+            <input type="password" id="pw" placeholder="Password">
+            <button id="btn">Enter</button>
+            <div id="error">パスワードが正しくありません</div>
+          </div>
+          <script>
+            document.getElementById('btn').onclick = function() {
+              if (document.getElementById('pw').value === '` + PASSWORD + `') {
+                sessionStorage.setItem('lp_soap_unlocked', 'true');
+                window.location.reload();
+              } else {
+                document.getElementById('error').style.display = 'block';
+              }
+            };
+            document.getElementById('pw').onkeypress = function(e) {
+              if (e.key === 'Enter') document.getElementById('btn').click();
+            };
+          <\/script>
+        </body>
+        </html>
+        `);
+        window.stop();
+      }
+    })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Drop | 美容液石けん — 洗顔から始める透明肌ケア</title>
+    <meta name="description" content="Lumina Drop（ルミナドロップ）美容液石けん。美容液成分90%以上配合、10の無添加処方。洗うたびに潤う新感覚スキンケア。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ========== HEADER (Fixed) ========== -->
+    <header class="header">
+        <div class="header__inner">
+            <div class="header__logo">Lumina Drop</div>
+            <a href="#cta-main" class="header__btn">お得に試す ▶︎</a>
+        </div>
+    </header>
+
+    <main class="main-content">
+
+        <!-- ===== 1. HERO ===== -->
+        <section class="hero">
+            <!-- Floating bubble decorations (realistic soap bubbles) -->
+            <div class="bubble bubble--1"></div>
+            <div class="bubble bubble--2"></div>
+            <div class="bubble bubble--3"></div>
+            <div class="bubble bubble--4"></div>
+            <div class="bubble bubble--5"></div>
+            <div class="bubble bubble--6"></div>
+            <div class="bubble bubble--7"></div>
+
+            <!-- Floating soap bar (top right area) -->
+            <div class="hero__floating-soap">
+                <img src="images/soap_floating.png" alt="Lumina Drop 石けん">
+            </div>
+
+            <!-- Top-left question speech bubble (like reference) -->
+            <div class="hero__question-wrap">
+                <span class="hero__question">あなたの<br>ボディソープ、<br>今のままで<span
+                        class="hero__question-accent">大丈夫？</span></span>
+            </div>
+
+            <!-- Badges row -->
+            <div class="hero__badges">
+                <div class="hero__badge hero__badge--gold">
+                    <span class="badge-crown">👑</span>
+                    <span class="badge-rank">No.1</span>
+                    <span class="badge-label">美容液石けん<br>満足度</span>
+                </div>
+                <div class="hero__badge hero__badge--silver">
+                    <span class="badge-crown">👑</span>
+                    <span class="badge-rank">No.1</span>
+                    <span class="badge-label">リピート率</span>
+                </div>
+                <div class="hero__badge hero__badge--bronze">
+                    <span class="badge-crown">👑</span>
+                    <span class="badge-rank">No.1</span>
+                    <span class="badge-label">口コミ評価</span>
+                </div>
+            </div>
+
+            <!-- Main model photo with speech bubble -->
+            <div class="hero__model-wrap">
+                <img src="images/hero_model_v2.png" alt="美しいお肌の女性" class="hero__img">
+                <!-- Handwritten-style speech bubble -->
+                <div class="hero__speech-bubble">
+                    石けん一つで<br>もっとオシャレで<br>自由になれる！
+                </div>
+            </div>
+
+            <!-- Main catchphrase area -->
+            <div class="hero__catch-area">
+                <p class="hero__sub-catch">スキンケア発想オールインワン</p>
+                <h1 class="hero__main-catch">
+                    <span class="hero__catch-line1">美容液石けん</span>
+                    <span class="hero__catch-birth">誕生</span>
+                </h1>
+                <!-- Glossy sphere satisfaction badge -->
+                <div class="hero__satisfaction">
+                    <span class="hero__sat-text">こんな石けん<br>欲しかった！</span>
+                    <span class="hero__sat-number">98.6<small>%</small></span>
+                    <span class="hero__sat-note">（モニプラ調べ）※</span>
+                </div>
+            </div>
+
+            <!-- Concern tags (matching reference) -->
+            <div class="hero__concern-tags">
+                <span class="hero__concern-label">オシャレの大敵！</span>
+                <div class="hero__tags-wrap">
+                    <span class="ctag">乾燥</span>
+                    <span class="ctag">毛穴</span>
+                    <span class="ctag">ニキビ</span>
+                    <span class="ctag">ムダ毛処理</span>
+                    <span class="ctag">かゆみ</span>
+                    <span class="ctag">くすみ</span>
+                    <span class="ctag">ニオイ</span>
+                    <span class="ctag">デリケートゾーン</span>
+                </div>
+            </div>
+
+            <!-- Bottom text + product -->
+            <div class="hero__bottom-line">
+                <p>美容液石けん「Lumina Drop」で毎日</p>
+                <p class="hero__detox"><span class="marker-yellow-strong">素肌デトックス</span></p>
+            </div>
+        </section>
+
+        <!-- ===== 2. お悩み提起 ===== -->
+        <section class="problem">
+            <!-- Full-width concern image -->
+            <div class="problem__hero-img">
+                <img src="images/user2.png" alt="肌悩みのある女性">
+            </div>
+
+            <!-- Water drop decorations -->
+            <svg class="problem__drop problem__drop--1" width="22" height="30" viewBox="0 0 22 30">
+                <path d="M11 0C11 0 0 14 0 20a11 11 0 0022 0C22 14 11 0 11 0z" fill="rgba(120,100,70,0.15)" />
+            </svg>
+            <svg class="problem__drop problem__drop--2" width="16" height="22" viewBox="0 0 22 30">
+                <path d="M11 0C11 0 0 14 0 20a11 11 0 0022 0C22 14 11 0 11 0z" fill="rgba(120,100,70,0.12)" />
+            </svg>
+            <svg class="problem__drop problem__drop--3" width="18" height="25" viewBox="0 0 22 30">
+                <path d="M11 0C11 0 0 14 0 20a11 11 0 0022 0C22 14 11 0 11 0z" fill="rgba(120,100,70,0.1)" />
+            </svg>
+
+            <div class="problem__header">
+                <span class="problem__pre">あなたは</span>
+                <h2 class="problem__title-dynamic">
+                    <span class="problem__title-line1">こんな<span class="problem__title-accent">経験</span></span>
+                    <span class="problem__title-line2">ありませんか？</span>
+                </h2>
+            </div>
+
+            <!-- Concern 1: 肌がつっぱる (illustration right) -->
+            <div class="problem__concern problem__concern--right">
+                <div class="problem__concern-illust">
+                    <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+                        <defs>
+                            <linearGradient id="skinGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#f5e6d8" />
+                                <stop offset="100%" stop-color="#e8d0bc" />
+                            </linearGradient>
+                            <linearGradient id="hairGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#5a4a3a" />
+                                <stop offset="100%" stop-color="#3d3028" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Face -->
+                        <ellipse cx="50" cy="48" rx="22" ry="26" fill="url(#skinGrad1)" />
+                        <!-- Hair -->
+                        <path d="M28 40c0-18 10-28 22-28s22 10 22 28" fill="url(#hairGrad1)" />
+                        <path d="M28 40c-3 12-2 22 0 30" stroke="#3d3028" stroke-width="3" fill="none"
+                            stroke-linecap="round" />
+                        <path d="M72 40c3 12 2 22 0 30" stroke="#3d3028" stroke-width="3" fill="none"
+                            stroke-linecap="round" />
+                        <!-- Eyes (closed, stressed) -->
+                        <path d="M40 46c2-2 5-2 7 0" stroke="#6b5a48" stroke-width="2" fill="none"
+                            stroke-linecap="round" />
+                        <path d="M55 46c2-2 5-2 7 0" stroke="#6b5a48" stroke-width="2" fill="none"
+                            stroke-linecap="round" />
+                        <!-- Mouth (troubled) -->
+                        <path d="M44 58c3 1 7 1 10-1" stroke="#c4877a" stroke-width="1.8" fill="none"
+                            stroke-linecap="round" />
+                        <!-- Cheek blush -->
+                        <ellipse cx="38" cy="54" rx="5" ry="3" fill="rgba(233,84,107,0.12)" />
+                        <ellipse cx="62" cy="54" rx="5" ry="3" fill="rgba(233,84,107,0.12)" />
+                        <!-- Hand touching cheek -->
+                        <path d="M74 50c5-1 10 1 13 5" stroke="#e8d0bc" stroke-width="4" fill="none"
+                            stroke-linecap="round" />
+                        <!-- Tightness indicators -->
+                        <path d="M18 35l-5-3" stroke="#d4a080" stroke-width="2" stroke-linecap="round" />
+                        <path d="M16 42l-5 0" stroke="#d4a080" stroke-width="2" stroke-linecap="round" />
+                        <path d="M19 49l-5 3" stroke="#d4a080" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <div class="problem__concern-text">
+                    <span class="problem__check">✔</span>
+                    <p class="problem__concern-small">お風呂上がり</p>
+                    <p class="problem__concern-big"><span class="marker-pink-strong">肌がつっぱる</span>…</p>
+                </div>
+            </div>
+
+            <!-- Concern 2: デリケートゾーンのニオイ (illustration left) -->
+            <div class="problem__concern problem__concern--left">
+                <div class="problem__concern-illust">
+                    <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+                        <defs>
+                            <linearGradient id="skinGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#f5e6d8" />
+                                <stop offset="100%" stop-color="#e8d0bc" />
+                            </linearGradient>
+                            <linearGradient id="hairGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#5a4a3a" />
+                                <stop offset="100%" stop-color="#3d3028" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Face -->
+                        <ellipse cx="50" cy="48" rx="22" ry="26" fill="url(#skinGrad2)" />
+                        <!-- Hair -->
+                        <path d="M28 40c0-18 10-28 22-28s22 10 22 28" fill="url(#hairGrad2)" />
+                        <path d="M28 40c-4 16 0 32 4 40" stroke="#3d3028" stroke-width="3" fill="none"
+                            stroke-linecap="round" />
+                        <path d="M72 40c4 16 0 32-4 40" stroke="#3d3028" stroke-width="3" fill="none"
+                            stroke-linecap="round" />
+                        <!-- Downcast eyes -->
+                        <ellipse cx="42" cy="48" rx="3" ry="2.5" fill="#6b5a48" />
+                        <ellipse cx="58" cy="48" rx="3" ry="2.5" fill="#6b5a48" />
+                        <circle cx="41" cy="47" r="1" fill="white" />
+                        <circle cx="57" cy="47" r="1" fill="white" />
+                        <!-- Mouth (embarrassed) -->
+                        <path d="M44 58c2 1 5 1 7 0" stroke="#c4877a" stroke-width="1.5" fill="none"
+                            stroke-linecap="round" />
+                        <!-- Heavy blush -->
+                        <ellipse cx="38" cy="54" rx="6" ry="3.5" fill="rgba(233,84,107,0.2)" />
+                        <ellipse cx="62" cy="54" rx="6" ry="3.5" fill="rgba(233,84,107,0.2)" />
+                        <!-- Worry sweat drop -->
+                        <path d="M76 32c0 0-4 6-4 9a4 4 0 008 0c0-3-4-9-4-9z" fill="rgba(90,180,197,0.35)" />
+                    </svg>
+                </div>
+                <div class="problem__concern-text">
+                    <span class="problem__check">✔</span>
+                    <p class="problem__concern-small">あれ…？私？</p>
+                    <p class="problem__concern-big"><span class="marker-pink-strong">デリケートゾーンのニオイ</span><br>気づかれてないかな…
+                    </p>
+                </div>
+            </div>
+
+            <!-- Concern 3: 黒ずみ、毛穴 (illustration right) -->
+            <div class="problem__concern problem__concern--right">
+                <div class="problem__concern-illust">
+                    <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+                        <defs>
+                            <linearGradient id="skinGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#f5e6d8" />
+                                <stop offset="100%" stop-color="#e8d0bc" />
+                            </linearGradient>
+                            <linearGradient id="hairGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#5a4a3a" />
+                                <stop offset="100%" stop-color="#3d3028" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Face -->
+                        <ellipse cx="50" cy="44" rx="20" ry="24" fill="url(#skinGrad3)" />
+                        <!-- Hair (up style) -->
+                        <path d="M30 36c0-16 9-26 20-26s20 10 20 26" fill="url(#hairGrad3)" />
+                        <ellipse cx="50" cy="10" rx="12" ry="6" fill="#3d3028" />
+                        <!-- Eyes (looking to side) -->
+                        <ellipse cx="43" cy="42" rx="3" ry="2.5" fill="#6b5a48" />
+                        <ellipse cx="57" cy="42" rx="3" ry="2.5" fill="#6b5a48" />
+                        <circle cx="42" cy="42" r="1" fill="white" />
+                        <circle cx="56" cy="42" r="1" fill="white" />
+                        <!-- Mouth -->
+                        <path d="M44 53c3 1 6 1 9 0" stroke="#c4877a" stroke-width="1.5" fill="none"
+                            stroke-linecap="round" />
+                        <!-- Arm raised -->
+                        <path d="M30 66c-8-6-14-18-12-30" stroke="#e8d0bc" stroke-width="5" fill="none"
+                            stroke-linecap="round" />
+                        <!-- Dark spot indicators (armpit area) -->
+                        <circle cx="22" cy="48" r="3" fill="rgba(140,120,80,0.2)" />
+                        <circle cx="18" cy="42" r="2.5" fill="rgba(140,120,80,0.15)" />
+                        <circle cx="25" cy="43" r="2" fill="rgba(140,120,80,0.15)" />
+                        <!-- Body line -->
+                        <path d="M38 66c-3 8-5 18-3 30" stroke="#e8d0bc" stroke-width="3" fill="none" />
+                        <path d="M62 66c3 8 5 18 3 30" stroke="#e8d0bc" stroke-width="3" fill="none" />
+                    </svg>
+                </div>
+                <div class="problem__concern-text">
+                    <span class="problem__check">✔</span>
+                    <p class="problem__concern-big"><span
+                            class="marker-pink-strong">黒ずみ、毛穴</span>が<br>気になって<br>ワキを見せられない</p>
+                </div>
+            </div>
+
+            <!-- Concern 4: カミソリ負け (illustration left) -->
+            <div class="problem__concern problem__concern--left">
+                <div class="problem__concern-illust">
+                    <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+                        <defs>
+                            <linearGradient id="legGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#f5e6d8" />
+                                <stop offset="100%" stop-color="#e8d0bc" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Leg silhouettes (filled, soft) -->
+                        <path d="M22 5c2 0 12 0 14 0c3 30 5 60 3 90l-20 0c-2-30 0-60 3-90z" fill="url(#legGrad)"
+                            rx="8" />
+                        <path d="M58 5c2 0 12 0 14 0c3 30 5 60 3 90l-20 0c-2-30 0-60 3-90z" fill="url(#legGrad)"
+                            rx="8" />
+                        <!-- Razor bump marks (upgraded - red dots with glow) -->
+                        <circle cx="32" cy="35" r="3" fill="rgba(233,84,107,0.3)" />
+                        <circle cx="32" cy="35" r="1.5" fill="rgba(233,84,107,0.5)" />
+                        <circle cx="28" cy="55" r="2.5" fill="rgba(233,84,107,0.25)" />
+                        <circle cx="28" cy="55" r="1.2" fill="rgba(233,84,107,0.45)" />
+                        <circle cx="34" cy="72" r="3" fill="rgba(233,84,107,0.25)" />
+                        <circle cx="34" cy="72" r="1.5" fill="rgba(233,84,107,0.4)" />
+                        <circle cx="68" cy="40" r="2.5" fill="rgba(233,84,107,0.3)" />
+                        <circle cx="68" cy="40" r="1.2" fill="rgba(233,84,107,0.5)" />
+                        <circle cx="65" cy="60" r="3" fill="rgba(233,84,107,0.25)" />
+                        <circle cx="65" cy="60" r="1.5" fill="rgba(233,84,107,0.45)" />
+                        <circle cx="70" cy="80" r="2.5" fill="rgba(233,84,107,0.2)" />
+                        <circle cx="70" cy="80" r="1.2" fill="rgba(233,84,107,0.4)" />
+                        <!-- Razor icon -->
+                        <rect x="80" y="20" width="6" height="25" rx="2" fill="#b0a090" opacity="0.6" />
+                        <rect x="78" y="18" width="10" height="6" rx="1" fill="#c0b0a0" opacity="0.6" />
+                    </svg>
+                </div>
+                <div class="problem__concern-text">
+                    <span class="problem__check">✔</span>
+                    <p class="problem__concern-big"><span
+                            class="marker-pink-strong">カミソリ負けのかゆみ</span>で<br>傷だらけ…<br>脚を隠さなきゃ…</p>
+                </div>
+            </div>
+
+            <!-- Concern 5: ニオイ (illustration right) -->
+            <div class="problem__concern problem__concern--right">
+                <div class="problem__concern-illust">
+                    <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+                        <defs>
+                            <linearGradient id="skinGrad5" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#f5e6d8" />
+                                <stop offset="100%" stop-color="#e8d0bc" />
+                            </linearGradient>
+                            <linearGradient id="hairGrad5" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#5a4a3a" />
+                                <stop offset="100%" stop-color="#3d3028" />
+                            </linearGradient>
+                        </defs>
+                        <!-- Face -->
+                        <ellipse cx="50" cy="40" rx="20" ry="24" fill="url(#skinGrad5)" />
+                        <!-- Hair -->
+                        <path d="M30 32c0-16 9-26 20-26s20 10 20 26" fill="url(#hairGrad5)" />
+                        <path d="M30 32c-3 10-2 18 0 26" stroke="#3d3028" stroke-width="3" fill="none" />
+                        <path d="M70 32c3 10 2 18 0 26" stroke="#3d3028" stroke-width="3" fill="none" />
+                        <!-- Eyes (troubled) -->
+                        <path d="M40 38c2-2 5-2 7 0" stroke="#6b5a48" stroke-width="2" fill="none"
+                            stroke-linecap="round" />
+                        <path d="M55 38c2-2 5-2 7 0" stroke="#6b5a48" stroke-width="2" fill="none"
+                            stroke-linecap="round" />
+                        <!-- Mouth -->
+                        <path d="M44 50c3 1 6 0 8-1" stroke="#c4877a" stroke-width="1.5" fill="none"
+                            stroke-linecap="round" />
+                        <!-- Blush -->
+                        <ellipse cx="38" cy="46" rx="5" ry="3" fill="rgba(233,84,107,0.15)" />
+                        <ellipse cx="62" cy="46" rx="5" ry="3" fill="rgba(233,84,107,0.15)" />
+                        <!-- Smell wavy lines (upgraded with gradient) -->
+                        <path d="M20 70c-2-6 2-12 0-18" stroke="#c4a070" stroke-width="2.5" fill="none"
+                            stroke-linecap="round" opacity="0.5" />
+                        <path d="M30 66c-2-6 2-12 0-18" stroke="#c4a070" stroke-width="2" fill="none"
+                            stroke-linecap="round" opacity="0.4" />
+                        <path d="M72 70c2-6-2-12 0-18" stroke="#c4a070" stroke-width="2.5" fill="none"
+                            stroke-linecap="round" opacity="0.5" />
+                        <path d="M82 66c2-6-2-12 0-18" stroke="#c4a070" stroke-width="2" fill="none"
+                            stroke-linecap="round" opacity="0.4" />
+                        <!-- Body -->
+                        <path d="M38 62c-4 6-6 16-4 32" stroke="#e8d0bc" stroke-width="3" fill="none" />
+                        <path d="M62 62c4 6 6 16 4 32" stroke="#e8d0bc" stroke-width="3" fill="none" />
+                    </svg>
+                </div>
+                <div class="problem__concern-text">
+                    <span class="problem__check">✔</span>
+                    <p class="problem__concern-big"><span class="marker-pink-strong">ワキや足のニオイ</span>が<br>気になる…</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ===== 3. シャットアウト帯 ===== -->
+        <section class="shutout">
+            <div class="shutout__inner">
+                <p class="shutout__lead">そのお悩み、美容液洗顔で</p>
+                <h2 class="shutout__main"><span class="shutout__main-text">シャットアウト！</span></h2>
+            </div>
+        </section>
+
+        <!-- ===== CONCEPT INTRO ===== -->
+        <section class="concept-intro">
+            <div class="concept-intro__img-wrap">
+                <img src="images/hero_model.png" alt="石けんでスキンケア" class="concept-intro__img">
+            </div>
+            <h2 class="concept-intro__title">
+                <span class="concept-intro__title-main">石けんで<span class="text-pink">スキンケア</span>が！</span>
+                <span class="concept-intro__title-sub">手軽にお肌の悩みを解決♪</span>
+            </h2>
+            <div class="concept-intro__text">
+                <p>ザラザラやニオイが気になっていたら、せっかくオシャレしても、ちょっともったいないですよね。</p>
+                <p class="concept-intro__highlight">「Lumina Drop」は石けんなのにスキンケアができるから私みたいな忙しくてもキレイでいたい女の子にピッタリです。</p>
+                <p class="concept-intro__highlight">石けんを変えて洗うだけで手軽にお肌の悩みを全て解決できるなんて本当にすごい！こんな石けん、欲しかったです！</p>
+            </div>
+        </section>
+
+        <!-- ===== 4. 3つのこだわり ===== -->
+        <section class="commitments">
+            <!-- Product intro banner (like reference top bar) -->
+            <div class="commitments__intro-banner">
+                <div class="commitments__intro-text">
+                    <span class="commitments__intro-sub">オールインワン<br>美容液石けん</span>
+                    <span class="commitments__intro-name">LuminaDrop</span>
+                </div>
+                <div class="commitments__intro-visual">
+                    <!-- Microscope SVG illustration -->
+                    <svg width="100" height="110" viewBox="0 0 100 110" fill="none">
+                        <!-- Microscope body -->
+                        <rect x="40" y="10" width="20" height="55" rx="3" stroke="#5a5a5a" stroke-width="1.5"
+                            fill="rgba(90,90,90,0.05)" />
+                        <rect x="35" y="65" width="30" height="6" rx="2" stroke="#5a5a5a" stroke-width="1.5"
+                            fill="rgba(90,90,90,0.08)" />
+                        <!-- Eyepiece -->
+                        <rect x="44" y="3" width="12" height="10" rx="5" stroke="#5a5a5a" stroke-width="1.5"
+                            fill="rgba(90,90,90,0.06)" />
+                        <!-- Stage -->
+                        <rect x="25" y="71" width="50" height="4" rx="1" stroke="#5a5a5a" stroke-width="1.2"
+                            fill="rgba(90,90,90,0.1)" />
+                        <!-- Base -->
+                        <path d="M20 95h60" stroke="#5a5a5a" stroke-width="2" stroke-linecap="round" />
+                        <path d="M50 75v20" stroke="#5a5a5a" stroke-width="1.5" />
+                        <!-- Arm -->
+                        <path d="M60 25c10-2 18 5 18 15v30" stroke="#5a5a5a" stroke-width="1.5" fill="none" />
+                        <!-- Lens -->
+                        <circle cx="50" cy="78" r="5" stroke="#5ab4c5" stroke-width="1.5" fill="rgba(90,180,197,0.1)" />
+                        <!-- Focus knob -->
+                        <circle cx="35" cy="40" r="4" stroke="#5a5a5a" stroke-width="1" fill="rgba(90,90,90,0.06)" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="commitments__header">
+                <p class="commitments__pre">石けんのプロ厳選</p>
+                <h2 class="commitments__title">
+                    <span class="commitments__num-big">3</span>つの<br>こだわり
+                </h2>
+            </div>
+
+            <!-- Commitment 1 -->
+            <div class="commitment-card">
+                <span class="commitment-card__num">1</span>
+                <div class="commitment-card__text-area">
+                    <p class="commitment-card__pre">洗う成分は</p>
+                    <h3 class="commitment-card__title">
+                        植物由来<span class="commitment-card__big-num">100</span><span
+                            class="commitment-card__percent">%</span>
+                    </h3>
+                </div>
+                <!-- Hand washing SVG -->
+                <div class="commitment-card__side-illust">
+                    <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                        <ellipse cx="40" cy="50" rx="28" ry="14" stroke="#5ab4c5" stroke-width="1.2"
+                            fill="rgba(90,180,197,0.06)" />
+                        <path d="M25 38c5-12 25-12 30 0" stroke="#5ab4c5" stroke-width="1.2" fill="none" />
+                        <circle cx="35" cy="30" r="4" fill="rgba(90,180,197,0.12)" />
+                        <circle cx="45" cy="28" r="3" fill="rgba(90,180,197,0.1)" />
+                        <circle cx="40" cy="22" r="5" fill="rgba(90,180,197,0.08)" />
+                        <!-- Leaf -->
+                        <path d="M55 35c6-3 10-8 8-14" stroke="#7cb342" stroke-width="1" fill="none" />
+                        <path d="M63 21c-2 3-5 5-8 5" stroke="#7cb342" stroke-width="0.8" fill="none" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Commitment 2 -->
+            <div class="commitment-card">
+                <span class="commitment-card__num">2</span>
+                <div class="commitment-card__text-area">
+                    <p class="commitment-card__pre">肌トラブル・ニオイの元となる雑菌を</p>
+                    <h3 class="commitment-card__title">
+                        <span class="marker-yellow-strong">低刺激</span>で優しくしっかりオフ
+                    </h3>
+                </div>
+            </div>
+
+            <!-- Botanical visual break -->
+            <div class="commitments__visual-break">
+                <img src="images/botanical.png" alt="天然植物成分">
+            </div>
+
+            <!-- Commitment 3 (accent card) -->
+            <div class="commitment-card commitment-card--accent">
+                <span class="commitment-card__num commitment-card__num--accent">3</span>
+                <div class="commitment-card__accent-label">
+                    <span class="commitment-card__accent-label-text">数万にものぼる組み合わせから</span>
+                </div>
+                <div class="commitment-card__text-area">
+                    <p class="commitment-card__pre accent-pre">消臭・美肌・毛穴ケア・潤い・引き締めに特化した</p>
+                    <h3 class="commitment-card__title">
+                        天然植物エキス<span class="commitment-card__big-num text-pink">9</span>つを<span
+                            class="marker-yellow-strong">厳選配合</span>
+                    </h3>
+                </div>
+                <!-- Botanical SVG illustrations -->
+                <div class="commitment-card__botanicals">
+                    <svg width="45" height="45" viewBox="0 0 45 45" fill="none">
+                        <!-- Rose -->
+                        <circle cx="22" cy="20" r="10" fill="rgba(200,40,60,0.15)" stroke="#c8283c"
+                            stroke-width="0.8" />
+                        <circle cx="22" cy="20" r="6" fill="rgba(200,40,60,0.1)" stroke="#c8283c" stroke-width="0.6" />
+                        <path d="M22 30v12" stroke="#5a8a3c" stroke-width="1" />
+                        <path d="M22 35c-4-2-6-1-8 1" stroke="#5a8a3c" stroke-width="0.8" fill="none" />
+                    </svg>
+                    <svg width="45" height="45" viewBox="0 0 45 45" fill="none">
+                        <!-- Persimmon -->
+                        <circle cx="22" cy="24" r="12" fill="rgba(230,120,30,0.2)" stroke="#e6781e"
+                            stroke-width="0.8" />
+                        <path d="M18 12c2 2 6 2 8 0" stroke="#5a8a3c" stroke-width="1" fill="none" />
+                        <path d="M22 12v5" stroke="#5a8a3c" stroke-width="0.8" />
+                    </svg>
+                    <svg width="45" height="45" viewBox="0 0 45 45" fill="none">
+                        <!-- Cherry blossom -->
+                        <circle cx="22" cy="22" r="4" fill="rgba(233,84,107,0.2)" />
+                        <circle cx="22" cy="14" r="5" fill="rgba(255,180,200,0.3)" stroke="#e9546b"
+                            stroke-width="0.5" />
+                        <circle cx="15" cy="19" r="5" fill="rgba(255,180,200,0.25)" stroke="#e9546b"
+                            stroke-width="0.5" />
+                        <circle cx="29" cy="19" r="5" fill="rgba(255,180,200,0.25)" stroke="#e9546b"
+                            stroke-width="0.5" />
+                        <circle cx="17" cy="27" r="5" fill="rgba(255,180,200,0.2)" stroke="#e9546b"
+                            stroke-width="0.5" />
+                        <circle cx="27" cy="27" r="5" fill="rgba(255,180,200,0.2)" stroke="#e9546b"
+                            stroke-width="0.5" />
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 5. 濃密泡クローズアップ ===== -->
+        <section class="foam-detail">
+            <div class="foam-detail__visual">
+                <img src="images/foam_texture.png" alt="濃密クッション泡" class="foam-detail__img">
+                <div class="foam-detail__overlay-text">
+                    <span class="foam-detail__point-label">POINT</span>
+                    <h2>逆さにしても落ちない！<br><span class="text-big-accent">超濃密</span>クッション泡</h2>
+                </div>
+            </div>
+            <div class="foam-detail__features">
+                <div class="foam-feature">
+                    <div class="foam-feature__icon-wrap">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <defs>
+                                <radialGradient id="bubbleGrad1" cx="35%" cy="35%">
+                                    <stop offset="0%" stop-color="#c4e9f0" />
+                                    <stop offset="100%" stop-color="#5ab4c5" />
+                                </radialGradient>
+                                <radialGradient id="bubbleGrad2" cx="35%" cy="35%">
+                                    <stop offset="0%" stop-color="#b5dce8" />
+                                    <stop offset="100%" stop-color="#4aa3b8" />
+                                </radialGradient>
+                                <radialGradient id="bubbleGrad3" cx="35%" cy="35%">
+                                    <stop offset="0%" stop-color="#a6cfe0" />
+                                    <stop offset="100%" stop-color="#3a92ad" />
+                                </radialGradient>
+                            </defs>
+                            <!-- Large bubble -->
+                            <circle cx="12" cy="14" r="7" fill="url(#bubbleGrad1)" />
+                            <circle cx="12" cy="14" r="7" stroke="#5ab4c5" stroke-width="0.5" fill="none" />
+                            <ellipse cx="10" cy="11" rx="2" ry="2.5" fill="rgba(255,255,255,0.4)" />
+                            <!-- Medium bubble -->
+                            <circle cx="32" cy="10" r="8" fill="url(#bubbleGrad2)" />
+                            <circle cx="32" cy="10" r="8" stroke="#4aa3b8" stroke-width="0.5" fill="none" />
+                            <ellipse cx="29" cy="6" rx="2.5" ry="3" fill="rgba(255,255,255,0.4)" />
+                            <!-- Medium-small bubble -->
+                            <circle cx="22" cy="28" r="7" fill="url(#bubbleGrad3)" />
+                            <circle cx="22" cy="28" r="7" stroke="#3a92ad" stroke-width="0.5" fill="none" />
+                            <ellipse cx="20" cy="25" rx="2" ry="2.5" fill="rgba(255,255,255,0.4)" />
+                            <!-- Small bubbles -->
+                            <circle cx="40" cy="26" r="5" fill="#5ab4c5" opacity="0.6" />
+                            <ellipse cx="38" cy="24" rx="1.5" ry="1.8" fill="rgba(255,255,255,0.3)" />
+                            <circle cx="8" cy="38" r="4" fill="#5ab4c5" opacity="0.5" />
+                        </svg>
+                    </div>
+                    <p class="foam-feature__title">きめ細かい</p>
+                    <p class="foam-feature__text">ミクロレベルの泡が毛穴の奥まで入り込み汚れを吸着</p>
+                </div>
+                <div class="foam-feature">
+                    <div class="foam-feature__icon-wrap">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <defs>
+                                <linearGradient id="dropGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#5ab4c5" />
+                                    <stop offset="100%" stop-color="#3a8e9e" />
+                                </linearGradient>
+                            </defs>
+                            <!-- Water drop with bounce effect -->
+                            <path d="M24 4c0 0-8 12-8 18a8 8 0 0016 0c0-6-8-18-8-18z" fill="url(#dropGrad)" />
+                            <ellipse cx="24" cy="24" rx="8" ry="6" fill="url(#dropGrad)" opacity="0.7" />
+                            <!-- Shine on drop -->
+                            <ellipse cx="20" cy="12" rx="3" ry="4" fill="rgba(255,255,255,0.35)" />
+                            <!-- Bottom bounce ripple -->
+                            <circle cx="24" cy="36" r="10" fill="none" stroke="#5ab4c5" stroke-width="1.5"
+                                opacity="0.4" />
+                            <circle cx="24" cy="36" r="6" fill="none" stroke="#5ab4c5" stroke-width="1" opacity="0.2" />
+                        </svg>
+                    </div>
+                    <p class="foam-feature__title">弾力がすごい</p>
+                    <p class="foam-feature__text">手を逆さにしても落ちないほどの弾力</p>
+                </div>
+                <div class="foam-feature">
+                    <div class="foam-feature__icon-wrap">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <defs>
+                                <linearGradient id="starGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#f9d849" />
+                                    <stop offset="100%" stop-color="#e6c41d" />
+                                </linearGradient>
+                            </defs>
+                            <!-- Main star -->
+                            <path d="M24 2l6 16h16l-12 9 4 16L24 27l-14 16 4-16L2 18h16z" fill="url(#starGrad)" />
+                            <path d="M24 2l6 16h16l-12 9 4 16L24 27l-14 16 4-16L2 18h16z" stroke="rgba(230,196,29,0.5)"
+                                stroke-width="0.8" />
+                            <!-- Inner glow -->
+                            <path d="M24 8l3 8h8l-6 4 2 8-7-5-7 5 2-8-6-4h8z" fill="rgba(255,255,255,0.4)" />
+                            <!-- Sparkle dots -->
+                            <circle cx="32" cy="8" r="1.5" fill="#f9d849" opacity="0.6" />
+                            <circle cx="16" cy="32" r="1.5" fill="#f9d849" opacity="0.6" />
+                        </svg>
+                    </div>
+                    <p class="foam-feature__title">洗い上がりしっとり</p>
+                    <p class="foam-feature__text">美容液成分が泡に溶け込んでいるから潤う</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 6 & 7. 商品紹介 + 価格 + CTA① ===== -->
+        <section class="product-offer" id="cta-main">
+            <div class="product-offer__lifestyle">
+                <img src="images/cta_lifestyle.jpg" alt="Lumina Drop のある暮らし" class="product-offer__lifestyle-img">
+                <div class="product-offer__lifestyle-overlay"></div>
+            </div>
+            <div class="product-offer__body">
+                <span class="product-offer__label">SPECIAL OFFER</span>
+                <h2 class="product-offer__heading">初回限定<br>特別価格</h2>
+                <div class="product-offer__price-card">
+                    <p class="product-offer__regular">通常価格 <s>¥4,980</s>（税込）</p>
+                    <div class="product-offer__price-main">
+                        <span class="product-offer__off-tag">60%OFF</span>
+                        <div class="product-offer__price-display">
+                            <span class="product-offer__yen">¥</span>
+                            <span class="product-offer__amount">1,980</span>
+                            <span class="product-offer__tax">（税込）</span>
+                        </div>
+                    </div>
+                    <div class="product-offer__perks">
+                        <span>送料無料</span>
+                        <span>30日返金保証</span>
+                    </div>
+                </div>
+                <p class="product-offer__name">Lumina Drop 美容液石けん（80g / 約1ヶ月分）</p>
+                <a href="#" class="cta-btn-premium" id="cta-btn-main">
+                    初回特別価格で試してみる
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- ===== 8. ランキング受賞バッジ群 ===== -->
+        <section class="rankings">
+            <!-- Decorative sparkles -->
+            <div class="rankings__sparkle rankings__sparkle--1">✦</div>
+            <div class="rankings__sparkle rankings__sparkle--2">✦</div>
+            <div class="rankings__sparkle rankings__sparkle--3">✦</div>
+
+            <h2 class="rankings__heading">
+                <span class="rankings__heading-sub">RANKING</span>
+                <span class="rankings__heading-main">各ランキングで<em class="text-gold">No.1</em>を獲得！</span>
+            </h2>
+
+            <div class="rankings__grid">
+                <!-- Badge 1 -->
+                <div class="ranking-badge">
+                    <div class="ranking-badge__medal">
+                        <svg width="64" height="72" viewBox="0 0 64 72" fill="none">
+                            <defs>
+                                <radialGradient id="medalGold1" cx="40%" cy="40%">
+                                    <stop offset="0%" stop-color="#fff5cc" />
+                                    <stop offset="50%" stop-color="#f7e27c" />
+                                    <stop offset="100%" stop-color="#c4941a" />
+                                </radialGradient>
+                                <linearGradient id="ribbonGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#e84d63" />
+                                    <stop offset="100%" stop-color="#a01844" />
+                                </linearGradient>
+                            </defs>
+                            <!-- Ornate laurel wreath (filled) -->
+                            <g opacity="0.8">
+                                <path d="M16 38c-2-6-2-12 1-18" stroke="#d4a439" stroke-width="2.5" fill="none"
+                                    stroke-linecap="round" />
+                                <path d="M12 36c-3-5-4-11-2-17" stroke="#d4a439" stroke-width="2" fill="none"
+                                    stroke-linecap="round" />
+                                <path d="M48 38c2-6 2-12-1-18" stroke="#d4a439" stroke-width="2.5" fill="none"
+                                    stroke-linecap="round" />
+                                <path d="M52 36c3-5 4-11 2-17" stroke="#d4a439" stroke-width="2" fill="none"
+                                    stroke-linecap="round" />
+                            </g>
+                            <!-- Main medal circle with shadow -->
+                            <circle cx="32" cy="30" r="18" fill="#00000015" />
+                            <circle cx="32" cy="28" r="18" fill="url(#medalGold1)" stroke="#b8860b" stroke-width="2" />
+                            <!-- Inner shiny circle -->
+                            <circle cx="32" cy="28" r="15" fill="none" stroke="rgba(255,255,255,0.4)"
+                                stroke-width="1.5" />
+                            <!-- Gloss shine -->
+                            <ellipse cx="26" cy="20" rx="6" ry="7" fill="rgba(255,255,255,0.5)" />
+                            <!-- Ribbon -->
+                            <path d="M20 48l-8 16 10-6 6 10 0-20z" fill="url(#ribbonGrad1)" />
+                            <path d="M44 48l8 16-10-6-6 10 0-20z" fill="url(#ribbonGrad1)" />
+                            <path d="M20 48l-6 14" stroke="rgba(0,0,0,0.1)" stroke-width="1" />
+                            <path d="M44 48l6 14" stroke="rgba(0,0,0,0.1)" stroke-width="1" />
+                        </svg>
+                        <span class="ranking-badge__no1">No.1</span>
+                    </div>
+                    <span class="ranking-badge__ribbon">美容液石けん<br>満足度</span>
+                </div>
+
+                <!-- Badge 2 -->
+                <div class="ranking-badge">
+                    <div class="ranking-badge__medal">
+                        <svg width="64" height="72" viewBox="0 0 64 72" fill="none">
+                            <defs>
+                                <radialGradient id="medalGold2" cx="40%" cy="40%">
+                                    <stop offset="0%" stop-color="#fff5cc" />
+                                    <stop offset="50%" stop-color="#f7e27c" />
+                                    <stop offset="100%" stop-color="#c4941a" />
+                                </radialGradient>
+                                <linearGradient id="ribbonGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#e84d63" />
+                                    <stop offset="100%" stop-color="#a01844" />
+                                </linearGradient>
+                            </defs>
+                            <g opacity="0.8">
+                                <path d="M16 38c-2-6-2-12 1-18" stroke="#d4a439" stroke-width="2.5" fill="none"
+                                    stroke-linecap="round" />
+                                <path d="M12 36c-3-5-4-11-2-17" stroke="#d4a439" stroke-width="2" fill="none"
+                                    stroke-linecap="round" />
+                                <path d="M48 38c2-6 2-12-1-18" stroke="#d4a439" stroke-width="2.5" fill="none"
+                                    stroke-linecap="round" />
+                                <path d="M52 36c3-5 4-11 2-17" stroke="#d4a439" stroke-width="2" fill="none"
+                                    stroke-linecap="round" />
+                            </g>
+                            <circle cx="32" cy="30" r="18" fill="#00000015" />
+                            <circle cx="32" cy="28" r="18" fill="url(#medalGold2)" stroke="#b8860b" stroke-width="2" />
+                            <circle cx="32" cy="28" r="15" fill="none" stroke="rgba(255,255,255,0.4)"
+                                stroke-width="1.5" />
+                            <ellipse cx="26" cy="20" rx="6" ry="7" fill="rgba(255,255,255,0.5)" />
+                            <path d="M20 48l-8 16 10-6 6 10 0-20z" fill="url(#ribbonGrad2)" />
+                            <path d="M44 48l8 16-10-6-6 10 0-20z" fill="url(#ribbonGrad2)" />
+                            <path d="M20 48l-6 14" stroke="rgba(0,0,0,0.1)" stroke-width="1" />
+                            <path d="M44 48l6 14" stroke="rgba(0,0,0,0.1)" stroke-width="1" />
+                        </svg>
+                        <span class="ranking-badge__no1">No.1</span>
+                    </div>
+                    <span class="ranking-badge__ribbon">リピート率</span>
+                </div>
+
+                <!-- Badge 3 -->
+                <div class="ranking-badge ranking-badge--center">
+                    <div class="ranking-badge__medal ranking-badge__medal--large">
+                        <svg width="64" height="72" viewBox="0 0 64 72" fill="none">
+                            <defs>
+                                <radialGradient id="medalGold1" cx="40%" cy="40%">
+                                    <stop offset="0%" stop-color="#fff5cc" />
+                                    <stop offset="50%" stop-color="#f7e27c" />
+                                    <stop offset="100%" stop-color="#c4941a" />
+                                </radialGradient>
+                                <linearGradient id="ribbonGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#e84d63" />
+                                    <stop offset="100%" stop-color="#a01844" />
+                                </linearGradient>
+                            </defs>
+                            <!-- Ornate laurel wreath (filled) -->
+                            <g opacity="0.8">
+                                <path d="M16 38c-2-6-2-12 1-18" stroke="#d4a439" stroke-width="2.5" fill="none"
+                                    stroke-linecap="round" />
+                                <path d="M12 36c-3-5-4-11-2-17" stroke="#d4a439" stroke-width="2" fill="none"
+                                    stroke-linecap="round" />
+                                <path d="M48 38c2-6 2-12-1-18" stroke="#d4a439" stroke-width="2.5" fill="none"
+                                    stroke-linecap="round" />
+                                <path d="M52 36c3-5 4-11 2-17" stroke="#d4a439" stroke-width="2" fill="none"
+                                    stroke-linecap="round" />
+                            </g>
+                            <!-- Main medal circle with shadow -->
+                            <circle cx="32" cy="30" r="18" fill="#00000015" />
+                            <circle cx="32" cy="28" r="18" fill="url(#medalGold1)" stroke="#b8860b" stroke-width="2" />
+                            <!-- Inner shiny circle -->
+                            <circle cx="32" cy="28" r="15" fill="none" stroke="rgba(255,255,255,0.4)"
+                                stroke-width="1.5" />
+                            <!-- Gloss shine -->
+                            <ellipse cx="26" cy="20" rx="6" ry="7" fill="rgba(255,255,255,0.5)" />
+                            <!-- Ribbon -->
+                            <path d="M20 48l-8 16 10-6 6 10 0-20z" fill="url(#ribbonGrad1)" />
+                            <path d="M44 48l8 16-10-6-6 10 0-20z" fill="url(#ribbonGrad1)" />
+                            <path d="M20 48l-6 14" stroke="rgba(0,0,0,0.1)" stroke-width="1" />
+                            <path d="M44 48l6 14" stroke="rgba(0,0,0,0.1)" stroke-width="1" />
+                        </svg>
+                        <span class="ranking-badge__no1">No.1</span>
+                    </div>
+                    <span class="ranking-badge__ribbon">口コミ評価</span>
+                </div>
+
+                <!-- Badge 4 -->
+                <div class="ranking-badge">
+                    <div class="ranking-badge__medal">
+                        <svg width="64" height="72" viewBox="0 0 64 72" fill="none">
+                            <defs>
+                                <radialGradient id="medalGold4" cx="40%" cy="40%">
+                                    <stop offset="0%" stop-color="#fff5cc" />
+                                    <stop offset="50%" stop-color="#f7e27c" />
+                                    <stop offset="100%" stop-color="#c4941a" />
+                                </radialGradient>
+                                <linearGradient id="ribbonGrad4" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#e84d63" />
+                                    <stop offset="100%" stop-color="#a01844" />
+                                </linearGradient>
+                            </defs>
+                            <g opacity="0.8">
+                                <path d="M16 38c-2-6-2-12 1-18" stroke="#d4a439" stroke-width="2.5" fill="none"
+                                    stroke-linecap="round" />
+                                <path d="M12 36c-3-5-4-11-2-17" stroke="#d4a439" stroke-width="2" fill="none"
+                                    stroke-linecap="round" />
+                                <path d="M48 38c2-6 2-12-1-18" stroke="#d4a439" stroke-width="2.5" fill="none"
+                                    stroke-linecap="round" />
+                                <path d="M52 36c3-5 4-11 2-17" stroke="#d4a439" stroke-width="2" fill="none"
+                                    stroke-linecap="round" />
+                            </g>
+                            <circle cx="32" cy="30" r="18" fill="#00000015" />
+                            <circle cx="32" cy="28" r="18" fill="url(#medalGold4)" stroke="#b8860b" stroke-width="2" />
+                            <circle cx="32" cy="28" r="15" fill="none" stroke="rgba(255,255,255,0.4)"
+                                stroke-width="1.5" />
+                            <ellipse cx="26" cy="20" rx="6" ry="7" fill="rgba(255,255,255,0.5)" />
+                            <path d="M20 48l-8 16 10-6 6 10 0-20z" fill="url(#ribbonGrad4)" />
+                            <path d="M44 48l8 16-10-6-6 10 0-20z" fill="url(#ribbonGrad4)" />
+                        </svg>
+                        <span class="ranking-badge__no1">No.1</span>
+                    </div>
+                    <span class="ranking-badge__ribbon">30代女性<br>満足度</span>
+                </div>
+
+                <!-- Badge 5 -->
+                <div class="ranking-badge">
+                    <div class="ranking-badge__medal">
+                        <svg width="64" height="72" viewBox="0 0 64 72" fill="none">
+                            <defs>
+                                <radialGradient id="medalGold5" cx="40%" cy="40%">
+                                    <stop offset="0%" stop-color="#fff5cc" />
+                                    <stop offset="50%" stop-color="#f7e27c" />
+                                    <stop offset="100%" stop-color="#c4941a" />
+                                </radialGradient>
+                                <linearGradient id="ribbonGrad5" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#e84d63" />
+                                    <stop offset="100%" stop-color="#a01844" />
+                                </linearGradient>
+                            </defs>
+                            <g opacity="0.8">
+                                <path d="M16 38c-2-6-2-12 1-18" stroke="#d4a439" stroke-width="2.5" fill="none"
+                                    stroke-linecap="round" />
+                                <path d="M12 36c-3-5-4-11-2-17" stroke="#d4a439" stroke-width="2" fill="none"
+                                    stroke-linecap="round" />
+                                <path d="M48 38c2-6 2-12-1-18" stroke="#d4a439" stroke-width="2.5" fill="none"
+                                    stroke-linecap="round" />
+                                <path d="M52 36c3-5 4-11 2-17" stroke="#d4a439" stroke-width="2" fill="none"
+                                    stroke-linecap="round" />
+                            </g>
+                            <circle cx="32" cy="30" r="18" fill="#00000015" />
+                            <circle cx="32" cy="28" r="18" fill="url(#medalGold5)" stroke="#b8860b" stroke-width="2" />
+                            <circle cx="32" cy="28" r="15" fill="none" stroke="rgba(255,255,255,0.4)"
+                                stroke-width="1.5" />
+                            <ellipse cx="26" cy="20" rx="6" ry="7" fill="rgba(255,255,255,0.5)" />
+                            <path d="M20 48l-8 16 10-6 6 10 0-20z" fill="url(#ribbonGrad5)" />
+                            <path d="M44 48l8 16-10-6-6 10 0-20z" fill="url(#ribbonGrad5)" />
+                        </svg>
+                        <span class="ranking-badge__no1">No.1</span>
+                    </div>
+                    <span class="ranking-badge__ribbon">敏感肌<br>おすすめ</span>
+                </div>
+            </div>
+
+            <p class="rankings__note">※ 2025年1月 自社調べ（インターネット調査 n=1,024）</p>
+        </section>
+
+        <!-- ===== 9. お客様の声 (Instagram風) ===== -->
+        <section class="testimonials">
+            <!-- Background brand watermark -->
+            <span class="testimonials__watermark">Lumina Drop</span>
+
+            <div class="testimonials__header">
+                <!-- Gradient Instagram Camera Icon -->
+                <div class="insta-icon">
+                    <svg width="42" height="42" viewBox="0 0 24 24" fill="none">
+                        <defs>
+                            <linearGradient id="instaGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#feda75" />
+                                <stop offset="25%" style="stop-color:#fa7e1e" />
+                                <stop offset="50%" style="stop-color:#d62976" />
+                                <stop offset="75%" style="stop-color:#962fbf" />
+                                <stop offset="100%" style="stop-color:#4f5bd5" />
+                            </linearGradient>
+                        </defs>
+                        <rect x="2" y="2" width="20" height="20" rx="5" stroke="url(#instaGrad)" stroke-width="2" />
+                        <circle cx="12" cy="12" r="5" stroke="url(#instaGrad)" stroke-width="2" />
+                        <circle cx="18" cy="6" r="1.5" fill="url(#instaGrad)" />
+                    </svg>
+                </div>
+
+                <!-- Colorful bracket frame around title -->
+                <div class="testimonials__title-frame">
+                    <span class="frame-corner frame-corner--tl"></span>
+                    <span class="frame-corner frame-corner--tr"></span>
+                    <span class="frame-corner frame-corner--bl"></span>
+                    <span class="frame-corner frame-corner--br"></span>
+                    <p class="testimonials__small-text">お喜びのお声続出</p>
+                </div>
+
+                <h2 class="testimonials__main-title">インスタでも<span class="text-pink">話題！</span></h2>
+            </div>
+
+            <div class="testimonials__polaroid-grid">
+                <div class="polaroid polaroid--tilt-left">
+                    <div class="polaroid__tape"></div>
+                    <div class="polaroid__photo">
+                        <img src="images/user_insta_1.png" alt="A.K.様">
+                    </div>
+                    <div class="polaroid__caption">
+                        <span class="polaroid__heart">❤️ <strong>Likes</strong></span>
+                        <p>石鹸ひとつでボディの肌悩みをトータルサポートしてくれる♡</p>
+                    </div>
+                </div>
+
+                <div class="polaroid polaroid--tilt-right">
+                    <div class="polaroid__tape"></div>
+                    <div class="polaroid__photo">
+                        <img src="images/user_insta_2.png" alt="M.T.様">
+                    </div>
+                    <div class="polaroid__caption">
+                        <span class="polaroid__heart">❤️ <strong>Likes</strong></span>
+                        <p>天然植物エキスが9つも配合されていてさっぱり洗えて潤う本格派石けん♪</p>
+                    </div>
+                </div>
+
+                <div class="polaroid polaroid--tilt-left2">
+                    <div class="polaroid__tape"></div>
+                    <div class="polaroid__photo">
+                        <img src="images/user_insta_3.png" alt="S.N.様">
+                    </div>
+                    <div class="polaroid__caption">
+                        <span class="polaroid__heart">❤️ <strong>Likes</strong></span>
+                        <p>優しい洗い上がりで、子供と一緒に使えるのも嬉しい♡</p>
+                    </div>
+                </div>
+
+                <div class="polaroid polaroid--tilt-right2">
+                    <div class="polaroid__tape"></div>
+                    <div class="polaroid__photo">
+                        <img src="images/user_insta_4.png" alt="Y.H.様">
+                    </div>
+                    <div class="polaroid__caption">
+                        <span class="polaroid__heart">❤️ <strong>Likes</strong></span>
+                        <p>可愛くキレイでいたい女性にピッタリ！毎日の洗顔が楽しみ♡</p>
+                    </div>
+                </div>
+            </div>
+
+            <p class="section-note">※ 個人の感想であり、効果・効能を保証するものではありません</p>
+        </section>
+
+        <!-- ===== 10. ビフォーアフター ===== -->
+        <section class="before-after">
+            <h2 class="section-title-decorated">
+                <span class="title-sub">Before → After</span>
+                使い続けるほど実感する<span class="text-pink">透明肌</span>
+            </h2>
+            <div class="ba-cards">
+                <div class="ba-card">
+                    <div class="ba-card__images">
+                        <div class="ba-img ba-img--before">
+                            <span class="ba-label">Before</span>
+                            <img src="images/sad_woman.png" alt="使用前">
+                        </div>
+                        <div class="ba-arrow-big">▶</div>
+                        <div class="ba-img ba-img--after">
+                            <span class="ba-label ba-label--after">After</span>
+                            <img src="images/user1.png" alt="3ヶ月後">
+                        </div>
+                    </div>
+                    <p class="ba-card__name">A.K.様（32歳）</p>
+                    <p class="ba-card__comment">「毛穴が目立たなくなり、ファンデの量が半分に！」</p>
+                </div>
+
+                <div class="ba-card">
+                    <div class="ba-card__images">
+                        <div class="ba-img ba-img--before">
+                            <span class="ba-label">Before</span>
+                            <img src="images/sad_woman.png" alt="使用前">
+                        </div>
+                        <div class="ba-arrow-big">▶</div>
+                        <div class="ba-img ba-img--after">
+                            <span class="ba-label ba-label--after">After</span>
+                            <img src="images/user3.png" alt="2ヶ月後">
+                        </div>
+                    </div>
+                    <p class="ba-card__name">M.T.様（28歳）</p>
+                    <p class="ba-card__comment">「冬の乾燥が嘘のよう。肌がもっちりしています。」</p>
+                </div>
+            </div>
+            <p class="section-note">※ 個人の感想であり、効果・効能を保証するものではありません。写真はイメージです。</p>
+        </section>
+
+        <!-- ===== 11. 成分詳細 ===== -->
+        <section class="ingredients">
+            <!-- Floating decorative leaves -->
+            <div class="ingredients__leaf ingredients__leaf--1">🌿</div>
+            <div class="ingredients__leaf ingredients__leaf--2">🍃</div>
+            <div class="ingredients__leaf ingredients__leaf--3">🌸</div>
+
+            <h2 class="ingredients__title">
+                <span class="ingredients__title-sub">Ingredients</span>
+                厳選された<span class="text-pink">ボタニカル成分</span>で<br>お肌をサポート
+            </h2>
+            <p class="ingredients__lead">自然の恵みと最先端の美容科学を融合。<br>一つひとつの成分にこだわり抜きました。</p>
+
+            <div class="ingredients__flow">
+                <!-- Item 1: offset left -->
+                <div class="ingredients__item ingredients__item--left">
+                    <div class="ingredients__photo">
+                        <img src="images/ingredient_aloe.jpg" alt="アロエベラ">
+                    </div>
+                    <div class="ingredients__info">
+                        <span class="ingredients__origin">保湿・抗炎症の王様</span>
+                        <h3 class="ingredients__name">アロエベラ<br>葉エキス</h3>
+                        <p class="ingredients__desc">保湿・抗炎症効果に優れ、肌荒れを防ぎながらうるおいをキープ。</p>
+                    </div>
+                </div>
+
+                <!-- Item 2: offset right -->
+                <div class="ingredients__item ingredients__item--right">
+                    <div class="ingredients__photo">
+                        <img src="images/botanical.png" alt="ダマスクローズ">
+                    </div>
+                    <div class="ingredients__info">
+                        <span class="ingredients__origin">バラの女王の香り</span>
+                        <h3 class="ingredients__name">ダマスクローズ水</h3>
+                        <p class="ingredients__desc">保湿・収れん効果でキメを整え、華やかな香りがリラックス効果を。</p>
+                    </div>
+                </div>
+
+                <!-- Item 3: offset left -->
+                <div class="ingredients__item ingredients__item--left">
+                    <div class="ingredients__photo">
+                        <img src="images/ingredient_tea.jpg" alt="チャ葉エキス">
+                    </div>
+                    <div class="ingredients__info">
+                        <span class="ingredients__origin">健康・美容の味方</span>
+                        <h3 class="ingredients__name">茶エキス</h3>
+                        <p class="ingredients__desc">抗酸化力に優れたカテキンを豊富に含み、エイジングケアをサポート。</p>
+                    </div>
+                </div>
+
+                <!-- Item 4: offset right -->
+                <div class="ingredients__item ingredients__item--right">
+                    <div class="ingredients__photo">
+                        <img src="images/ingredient_honey.jpg" alt="ローヤルゼリー">
+                    </div>
+                    <div class="ingredients__info">
+                        <span class="ingredients__origin">優れた美人力</span>
+                        <h3 class="ingredients__name">ローヤルゼリー</h3>
+                        <p class="ingredients__desc">アミノ酸・ビタミン・ミネラルを豊富に含み、ハリと弾力のある肌へ。</p>
+                    </div>
+                </div>
+
+                <!-- Item 5: offset left -->
+                <div class="ingredients__item ingredients__item--left">
+                    <div class="ingredients__photo">
+                        <img src="images/ingredient_citrus.jpg" alt="ビタミンC">
+                    </div>
+                    <div class="ingredients__info">
+                        <span class="ingredients__origin">不思議の想物 奇跡の薬草</span>
+                        <h3 class="ingredients__name">ビタミンC誘導体</h3>
+                        <p class="ingredients__desc">メラニンの生成を抑え、シミ・くすみにアプローチ。透明肌へ。</p>
+                    </div>
+                </div>
+
+                <!-- Item 6: offset right -->
+                <div class="ingredients__item ingredients__item--right">
+                    <div class="ingredients__photo">
+                        <img src="images/ingredient_lavender.jpg" alt="ヒアルロン酸">
+                    </div>
+                    <div class="ingredients__info">
+                        <span class="ingredients__origin">驚異の保水力</span>
+                        <h3 class="ingredients__name">ヒアルロン酸Na</h3>
+                        <p class="ingredients__desc">1gで6Lの水分を抱え込む驚異の保水力で肌内部からうるおい。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 12. 10の無添加 ===== -->
+        <section class="additive-free">
+            <div class="free-banner">
+                <!-- Teal ribbon label -->
+                <div class="free-banner__ribbon">
+                    <span>お肌の<br>ことを<br>考えて</span>
+                </div>
+
+                <div class="free-banner__content">
+                    <h2 class="free-banner__heading">
+                        <span class="free-banner__big">3つの</span><span
+                            class="free-banner__big free-banner__big--accent">フリー</span>
+                        <span class="free-banner__script">Free</span>
+                    </h2>
+                    <p class="free-banner__sub">肌に不要な成分はできるだけ使用していません。</p>
+
+                    <div class="free-banner__circles">
+                        <div class="free-circle">
+                            <div class="free-circle__icon">
+                                <svg viewBox="0 0 60 60" width="60" height="60">
+                                    <circle cx="30" cy="30" r="27" stroke="#4aa49a" stroke-width="2" fill="none" />
+                                    <line x1="12" y1="48" x2="48" y2="12" stroke="#4aa49a" stroke-width="2" />
+                                </svg>
+                            </div>
+                            <span class="free-circle__label">パラベン</span>
+                        </div>
+                        <div class="free-circle">
+                            <div class="free-circle__icon">
+                                <svg viewBox="0 0 60 60" width="60" height="60">
+                                    <circle cx="30" cy="30" r="27" stroke="#4aa49a" stroke-width="2" fill="none" />
+                                    <line x1="12" y1="48" x2="48" y2="12" stroke="#4aa49a" stroke-width="2" />
+                                </svg>
+                            </div>
+                            <span class="free-circle__label">アルコール</span>
+                        </div>
+                        <div class="free-circle">
+                            <div class="free-circle__icon">
+                                <svg viewBox="0 0 60 60" width="60" height="60">
+                                    <circle cx="30" cy="30" r="27" stroke="#4aa49a" stroke-width="2" fill="none" />
+                                    <line x1="12" y1="48" x2="48" y2="12" stroke="#4aa49a" stroke-width="2" />
+                                </svg>
+                            </div>
+                            <span class="free-circle__label">鉱物油</span>
+                        </div>
+                    </div>
+
+                    <p class="free-banner__also">その他にも：合成着色料・合成香料・シリコン・紫外線吸収剤・<br>石油系界面活性剤・酸化防止剤・旧表示指定成分 不使用</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 13. 使い方ステップ ===== -->
+        <section class="howto">
+            <h2 class="section-title-decorated">
+                <span class="title-sub">How to Use</span>
+                カンタン<span class="text-pink">3</span>ステップ
+            </h2>
+
+            <div class="howto-step">
+                <div class="howto-step__num"><span>STEP</span><strong>1</strong></div>
+                <div class="howto-step__img"><img src="images/foam_texture.png" alt="泡立て"></div>
+                <h4>ネットで<span class="marker-yellow-strong">しっかり泡立てる</span></h4>
+                <p>石けんを濡らした泡立てネットに軽くこすりつけ、空気を含ませながら20〜30回揉み込みます。モコモコの泡が完成！</p>
+            </div>
+
+            <div class="howto-step">
+                <div class="howto-step__num"><span>STEP</span><strong>2</strong></div>
+                <div class="howto-step__img"><img src="images/hero_model.png" alt="洗顔"></div>
+                <h4>泡で<span class="marker-yellow-strong">優しく包み込む</span></h4>
+                <p>手と肌が直接触れないよう、泡のクッションで優しく包み込むように洗います。こすらず泡を転がすイメージで。</p>
+            </div>
+
+            <div class="howto-step">
+                <div class="howto-step__num"><span>STEP</span><strong>3</strong></div>
+                <div class="howto-step__img"><img src="images/user1.png" alt="すすぎ"></div>
+                <h4>ぬるま湯で<span class="marker-yellow-strong">丁寧にすすぐ</span></h4>
+                <p>32〜34℃のぬるま湯で、泡が残らないよう20回以上すすぎます。もっちりした肌触りを実感できます。</p>
+            </div>
+        </section>
+
+        <!-- ===== 14. 他社比較表 ===== -->
+        <section class="comparison">
+            <h2 class="section-title-decorated">
+                <span class="title-sub">Compare</span>
+                他社製品との違い
+            </h2>
+            <div class="comparison-table-wrap">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th class="comparison-table__ours">Lumina<br>Drop</th>
+                            <th>A社</th>
+                            <th>B社</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>美容液成分90%以上</td>
+                            <td class="comparison-table__ours"><span class="mark-circle">◎</span></td>
+                            <td><span class="mark-triangle">△</span></td>
+                            <td><span class="mark-cross">✕</span></td>
+                        </tr>
+                        <tr>
+                            <td>10の無添加</td>
+                            <td class="comparison-table__ours"><span class="mark-circle">◎</span></td>
+                            <td><span class="mark-triangle">△</span></td>
+                            <td><span class="mark-triangle">△</span></td>
+                        </tr>
+                        <tr>
+                            <td>濃密クッション泡</td>
+                            <td class="comparison-table__ours"><span class="mark-circle">◎</span></td>
+                            <td><span class="mark-cross">✕</span></td>
+                            <td><span class="mark-circle">◎</span></td>
+                        </tr>
+                        <tr>
+                            <td>初回価格</td>
+                            <td class="comparison-table__ours"><strong class="text-pink">¥1,980</strong></td>
+                            <td>¥3,200</td>
+                            <td>¥2,980</td>
+                        </tr>
+                        <tr>
+                            <td>返金保証</td>
+                            <td class="comparison-table__ours"><span class="mark-circle">◎</span></td>
+                            <td><span class="mark-cross">✕</span></td>
+                            <td><span class="mark-cross">✕</span></td>
+                        </tr>
+                        <tr>
+                            <td>定期縛り</td>
+                            <td class="comparison-table__ours"><strong class="text-pink">なし</strong></td>
+                            <td>3回</td>
+                            <td>4回</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ===== 15. CTA②（中間CTA） ===== -->
+        <section class="cta-mid">
+            <div class="cta-mid__inner">
+                <div class="cta-mid__visual">
+                    <img src="images/cta_soap_detail.jpg" alt="Lumina Drop 美容液石けん" class="cta-mid__img">
+                </div>
+                <div class="cta-mid__content">
+                    <span class="cta-mid__label">FIRST ORDER</span>
+                    <h3 class="cta-mid__title">初回限定<span>特別価格</span></h3>
+                    <div class="cta-mid__price-row">
+                        <div class="cta-mid__regular">
+                            <span class="cta-mid__regular-label">通常価格</span>
+                            <span class="cta-mid__regular-amount"><s>¥4,980</s></span>
+                        </div>
+                        <span class="cta-mid__price-arrow">→</span>
+                        <div class="cta-mid__special">
+                            <span class="cta-mid__off-tag">60%OFF</span>
+                            <span class="cta-mid__price"><span class="cta-mid__yen">¥</span>1,980<small>（税込）</small></span>
+                        </div>
+                    </div>
+                    <div class="cta-mid__perks">
+                        <span>送料無料</span>
+                        <span>30日返金保証</span>
+                    </div>
+                    <a href="#" class="cta-btn-premium">
+                        お得に始める
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 16. FAQ ===== -->
+        <section class="faq">
+            <h2 class="section-title-decorated">
+                <span class="title-sub">FAQ</span>
+                よくあるご質問
+            </h2>
+
+            <div class="faq-item">
+                <button class="faq-item__q" aria-expanded="false">
+                    <span class="faq-q-icon">Q</span>
+                    敏感肌でも使えますか？
+                    <span class="faq-toggle">＋</span>
+                </button>
+                <div class="faq-item__a"><span class="faq-a-icon">A</span>
+                    <p>はい、10の無添加処方で設計しておりますので、敏感肌の方にも安心してお使いいただけます。万が一お肌に合わない場合は、全額返金保証をご利用ください。</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-item__q" aria-expanded="false">
+                    <span class="faq-q-icon">Q</span>
+                    泡立てネットは必要ですか？
+                    <span class="faq-toggle">＋</span>
+                </button>
+                <div class="faq-item__a"><span class="faq-a-icon">A</span>
+                    <p>素手でも泡立ちますが、きめ細かい濃密泡を作るためにネットの使用をおすすめしております。初回ご注文の方にはオリジナル泡立てネットをプレゼント中です。</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-item__q" aria-expanded="false">
+                    <span class="faq-q-icon">Q</span>
+                    定期便の解約はいつでもできますか？
+                    <span class="faq-toggle">＋</span>
+                </button>
+                <div class="faq-item__a"><span class="faq-a-icon">A</span>
+                    <p>はい、回数縛りは一切ございません。次回お届け予定日の10日前までにマイページまたはお電話にて、いつでも休止・解約が可能です。</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-item__q" aria-expanded="false">
+                    <span class="faq-q-icon">Q</span>
+                    1個でどのくらいもちますか？
+                    <span class="faq-toggle">＋</span>
+                </button>
+                <div class="faq-item__a"><span class="faq-a-icon">A</span>
+                    <p>朝晩の使用で約1ヶ月分（80g）です。泡立てネットを使うことで少量でたっぷりの泡が作れるため、コスパよくお使いいただけます。</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-item__q" aria-expanded="false">
+                    <span class="faq-q-icon">Q</span>
+                    返金保証の条件を教えてください
+                    <span class="faq-toggle">＋</span>
+                </button>
+                <div class="faq-item__a"><span class="faq-a-icon">A</span>
+                    <p>初回ご購入に限り、商品到着後30日以内であれば、開封・使用済みでも全額返金いたします。返品送料も弊社負担です。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 17. CTA③（最終CTA） ===== -->
+        <section class="cta-final">
+            <div class="cta-final__hero">
+                <img src="images/cta_lifestyle.jpg" alt="Lumina Drop" class="cta-final__hero-img">
+                <div class="cta-final__hero-overlay"></div>
+                <div class="cta-final__hero-text">
+                    <span class="cta-final__hero-sub">始めてみませんか？</span>
+                    <h2 class="cta-final__hero-heading">あなたの肌に<br>ご褒美を。</h2>
+                </div>
+            </div>
+            <div class="cta-final__card">
+                <div class="cta-final__card-header">
+                    <span class="cta-final__course-label">スキンケア定期コース</span>
+                    <p class="cta-final__product-name">Lumina Drop 美容液石けん</p>
+                </div>
+
+                <div class="cta-final__product-row">
+                    <div class="cta-final__product-img">
+                        <img src="images/cta_soap_detail.jpg" alt="Lumina Drop">
+                    </div>
+                    <div class="cta-final__product-info">
+                        <p class="cta-final__spec">80g（約1ヶ月分）</p>
+                        <div class="cta-final__tags">
+                            <span>パラベンフリー</span>
+                            <span>アルコールフリー</span>
+                            <span>鉱物油フリー</span>
+                            <span>日本製</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-final__pricing">
+                    <div class="cta-final__price-before">
+                        <span class="cta-final__price-before-label">通常価格</span>
+                        <span class="cta-final__price-before-amount"><s>¥4,980（税込）</s> + 送料600円</span>
+                    </div>
+                    <div class="cta-final__price-after">
+                        <div class="cta-final__price-after-main">
+                            <span class="cta-final__price-after-label">初回特別価格</span>
+                            <div class="cta-final__price-after-amount">
+                                <span class="cta-final__yen">¥</span>
+                                <span class="cta-final__amount">1,980</span>
+                                <span class="cta-final__tax">（税込）</span>
+                            </div>
+                        </div>
+                        <span class="cta-final__off-badge">60%OFF</span>
+                    </div>
+                    <div class="cta-final__price-perks">
+                        <span>送料無料</span>
+                        <span>30日間返金保証</span>
+                    </div>
+                </div>
+
+                <a href="#" class="cta-btn-premium cta-btn-premium--large">
+                    今すぐ特別価格で申し込む
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+
+                <div class="cta-final__notes">
+                    <p>※2回目は30日後、3回目以降：60日周期で2個セット¥4,980（1個あたり¥2,490）</p>
+                    <p>※定期コースは休止のご連絡がない限り継続のお届けとなります。</p>
+                    <p>※休止される場合は、次回発送の10日前までにご連絡ください。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 18. フッター ===== -->
+        <footer class="footer">
+            <div class="footer__links">
+                <a href="#">特定商取引法に基づく表記</a>
+                <a href="#">プライバシーポリシー</a>
+                <a href="#">利用規約</a>
+                <a href="#">会社概要</a>
+                <a href="#">お問い合わせ</a>
+            </div>
+            <p class="footer__copy">&copy; 2026 Lumina Drop Skin Care. All Rights Reserved.</p>
+        </footer>
+
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
